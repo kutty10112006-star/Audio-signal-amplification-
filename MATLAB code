@@ -1,0 +1,29 @@
+Clc;
+Clear;
+Close all;
+% Generate sample audio signal
+Fs = 44100;                 % Sampling frequency
+T = 0:1/fs:2;               % 2 seconds
+X = sin(2*pi*440*t)’;       % 440 Hz tone (A note)
+% Gain
+Gain = 3;
+% Amplify
+Y = gain * x;
+% Normalize to avoid clipping
+Y = y / max(abs(y));
+% Play sound
+Sound(x, fs);
+Pause(2.5);
+Sound(y, fs);
+% Plot
+
+
+
+Figure;
+Subplot(2,1,1);
+Plot(t, x);
+Title(‘Original Audio Signal’);
+Subplot(2,1,2);
+Plot(t, y);
+Title(‘Amplified Audio Signal’);
+
